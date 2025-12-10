@@ -12,6 +12,52 @@ font-family: Outfit;
   display: flex;
   animation: fadeIn 1.5s;
 }
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+  
+}
+
+/* THEME OVERRIDE FOR DARK */
+html[data-theme="dark"] {
+  --bg: #0f0f0f;
+  --text: #ffffff;
+}
+
+/* Apply the variables */
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s ease-in-out;
+}
+
+.theme-btn {
+    position: fixed;
+    top: 20px;
+    right: 80px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 9999;
+    border: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    transition: transform 0.12s ease, opacity 0.12s ease, background 0.3s ease;
+}
+
+
+.theme-btn:active {
+  transform: scale(.98);
+  opacity: .95;
+}
+
+
 
 @keyframes fadeIn {
      0%{

@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({
-  apiKey: "AIzaSyCeWyn47LsDR37KVLAn0Uk9ePl6lUaqhZg"
+  apiKey: "AIzaSyAE_k5xYnYyuiPP1GNbYyKYoUcmql8pV0g"
 });
 
 export async function runGemini(prompt) {
