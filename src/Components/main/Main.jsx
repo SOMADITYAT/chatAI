@@ -10,9 +10,10 @@ const Main = () => {
 
   return (
     <div className='main'>
-           <div className="nav">
+           <div className="nav main-container">
                <p >ChatAi </p>
                <img src={assets.user_icon} alt="" />
+               {/* <img src={assets.user_icon} alt="" /> */}
            </div>
            <div className="main-container">
             {!showResult
