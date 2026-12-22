@@ -1,29 +1,23 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({
-  apiKey: "AIzaSyAE_k5xYnYyuiPP1GNbYyKYoUcmql8pV0g"
-});
+// Configure VITE_GEMINI_API_KEY in Vercel Project Settings > Environment Variables.
+// Never commit API keys to source control.
+const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
 
 export async function runGemini(prompt) {
+  if (!apiKey) {
+    return "AI service is not configured yet. Add VITE_GEMINI_API_KEY in the Vercel project environment variables and redeploy.";
+  }
+
   try {
+    const ai = new GoogleGenAI({ apiKey });
     const result = await ai.models.generateContent({
-      // model: "gemini-2.5-flash",
       model: "gemini-2.5-flash-lite",
-      contents: [
-        {
-          role: "user",
-          parts: [{ text: prompt }],
-        },
-      ],
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
     });
-
-    return result.candidates[0].content.parts[0].text;
-
+    return result.candidates?.[0]?.content?.parts?.[0]?.text ?? "No response was returned.";
   } catch (error) {
-    if (error?.error?.code === 429) {
-      return "❌ You hit free tier limit (20/day). Please wait or enable billing.";
-    }
-
-    return "⚠️ Something went wrong: " + error.message;
+    if (error?.error?.code === 429) return "The AI service has reached its current usage limit. Please try again later.";
+    return "Something went wrong: " + (error?.message ?? "Unknown error");
   }
 }
