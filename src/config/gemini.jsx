@@ -12,7 +12,7 @@ export async function runGemini(prompt) {
   try {
     const ai = new GoogleGenAI({ apiKey });
     const result = await ai.models.generateContent({
-      model: "gemini-2.5-flash-lite",
+      model: "gemini-3.5-flash-lite",
       contents: [{ role: "user", parts: [{ text: prompt }] }],
     });
     return result.candidates?.[0]?.content?.parts?.[0]?.text ?? "No response was returned.";
